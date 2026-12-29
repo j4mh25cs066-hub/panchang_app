@@ -1,0 +1,96 @@
+{
+  "location": "Mysuru",
+  "coordinates": {
+    "lat": 12.2958,
+    "lon": 76.6394,
+    "alt_m": 770.0
+  },
+  "generated_at_ist": "2026-12-30T00:02:18+05:30",
+  "rules_version": "1.0.0",
+  "content_hash": "1c6e7e06f009e43b009a42431ab7c75ea534f8d5e8cc623216ce5b3f553c6ff9",
+  "last_sent_hash": null,
+  "today": {
+    "date": "2026-12-30",
+    "vara": "Budhavara",
+    "maasa": "Margashira",
+    "paksha": "Krishna",
+    "dinnada_tithi": {
+      "name": "Saptami",
+      "name_kn": "ಸಪ್ತಮಿ",
+      "number": 22,
+      "ends_ist": "2026-12-30T12:36:56+05:30"
+    },
+    "dinnada_nakshatra": {
+      "name": "Uttara Phalguni",
+      "name_kn": "ಉತ್ತರ ಫಲ್ಗುಣಿ",
+      "number": 12,
+      "ends_ist": "2026-12-30T15:37:03+05:30"
+    },
+    "rahukala": {
+      "start": "2026-12-30T12:25:50+05:30",
+      "end": "2026-12-30T13:51:26+05:30",
+      "slot_index": 4
+    },
+    "yamaganda": {
+      "start": "2026-12-30T08:09:03+05:30",
+      "end": "2026-12-30T09:34:38+05:30",
+      "slot_index": 1
+    },
+    "gulika": {
+      "start": "2026-12-30T11:00:14+05:30",
+      "end": "2026-12-30T12:25:50+05:30",
+      "slot_index": 3
+    },
+    "sunrise": "2026-12-30T06:43:27+05:30",
+    "sunset": "2026-12-30T18:08:14+05:30",
+    "moonrise": null,
+    "moon_illumination": 0.579,
+    "kshaya_tithi": false,
+    "kshaya_tithi_note": null,
+    "significance": [],
+    "rules_version": "1.0.0",
+    "content_hash": "1c6e7e06f009e43b009a42431ab7c75ea534f8d5e8cc623216ce5b3f553c6ff9"
+  },
+  "tomorrow": {
+    "date": "2026-12-31",
+    "vara": "Guruvara",
+    "maasa": "Margashira",
+    "paksha": "Krishna",
+    "dinnada_tithi": {
+      "name": "Ashtami",
+      "name_kn": "ಅಷ್ಟಮಿ",
+      "number": 23,
+      "ends_ist": "2026-12-31T12:32:56+05:30"
+    },
+    "dinnada_nakshatra": {
+      "name": "Hasta",
+      "name_kn": "ಹಸ್ತ",
+      "number": 13,
+      "ends_ist": "2026-12-31T16:13:42+05:30"
+    },
+    "rahukala": {
+      "start": "2026-12-31T13:51:56+05:30",
+      "end": "2026-12-31T15:17:33+05:30",
+      "slot_index": 5
+    },
+    "yamaganda": {
+      "start": "2026-12-31T06:43:51+05:30",
+      "end": "2026-12-31T08:09:28+05:30",
+      "slot_index": 0
+    },
+    "gulika": {
+      "start": "2026-12-31T09:35:05+05:30",
+      "end": "2026-12-31T11:00:42+05:30",
+      "slot_index": 2
+    },
+    "sunrise": "2026-12-31T06:43:51+05:30",
+    "sunset": "2026-12-31T18:08:47+05:30",
+    "moonrise": "2026-12-31T00:20:20+05:30",
+    "moon_illumination": 0.474,
+    "kshaya_tithi": false,
+    "kshaya_tithi_note": null,
+    "significance": [],
+    "rules_version": "1.0.0",
+    "content_hash": "85602deacbdf82af1fb2606925a46ddce5a5920a07b64519a1cb098f9f69b362"
+  }
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Panchangam &amp; Nitya Parayana — Tadapatra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FCF8F0',
+        'on-background': '#2E1F14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2E1F14',
+        'on-surface-muted': '#6B584A',
+        'surface-warm': '#F7EFE1',
+        'sandalwood': '#E8DCC8',
+        'saffron': '#C05621',
+        'on-saffron': '#FFFFFF',
+        'saffron-tint': '#FFEDE7',
+        'on-saffron-tint': '#581E00',
+        'kumkum': '#9B2C2C',
+        'on-kumkum': '#FFFFFF',
+        'kumkum-tint': '#FFEDEB',
+        'on-kumkum-tint': '#67020C',
+        'marigold': '#D97706',
+        'on-marigold': '#2E1F14',
+        'marigold-tint': '#FFEDE3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: "PT Sans", "Noto Sans Kannada", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+      <!-- 1. Minimal Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <h1 id="top-date" data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Thursday, Dec 24, 2026</h1>
+          <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+              <span class="material-symbols-outlined text-[15px] text-saffron" aria-hidden="true">location_on</span>
+              <span id="city-label" data-design-text-token="label-md">Mysuru</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- EN / ಕನ್ನಡ Toggle Pill -->
+        <div role="group" aria-label="Language switch" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-sandalwood">
+          <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button id="lang-kn" type="button" onclick="setLanguage(&#39;kn&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. Significance Pill -->
+      <div class="flex items-center">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-saffron-tint text-on-saffron-tint border border-sandalwood font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px] text-saffron" aria-hidden="true">wb_twilight</span>
+          <span id="significance-text" data-design-text-token="label-md">Guruvara • Ekadashi Vrata</span>
+        </span>
+      </div>
+
+      <!-- 3. Daily Panchangam Card -->
+      <section aria-label="Daily Panchangam" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-sandalwood rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Header: Maasa & Paksha -->
+        <header class="pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+          <h2 id="maasa-header" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">
+            Margashira Maasa • Shukla Paksha
+          </h2>
+          <span class="material-symbols-outlined text-[18px] text-saffron" aria-hidden="true">brightness_5</span>
+        </header>
+
+        <!-- Main Focal Row: Tithi & Nakshatra -->
+        <div class="pb-gutter-lg border-b border-sandalwood grid grid-cols-2 gap-gutter-lg items-start">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="tithi-kicker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Tithi</span>
+            <p id="tithi-value" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Ekadashi</p>
+            <span id="tithi-end" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ends 6:42 PM</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pl-gutter-md border-l border-sandalwood">
+            <span id="nakshatra-kicker" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Nakshatra</span>
+            <p id="nakshatra-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface pt-gutter-xs">Ashwini</p>
+            <span id="nakshatra-end" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ends 4:18 PM</span>
+          </div>
+        </div>
+
+        <!-- Rahukala 8-Segment Sunrise-to-Sunset Bar -->
+        <div class="pb-gutter-lg border-b border-sandalwood flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-hidden="true" class="inline-block w-2.5 h-2.5 rounded-full bg-kumkum"></span>
+              <span id="rahukala-label" data-design-text-token="label-lg" class="font-label text-label-lg text-kumkum">Rahukala</span>
+            </div>
+            <span id="rahukala-time" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1:43 PM – 3:10 PM</span>
+          </div>
+
+          <!-- 8-segment bar (Slot 6 of 8 shaded in kumkum for Guruvara) -->
+          <div class="grid grid-cols-8 gap-gutter-xs" role="img" aria-label="Sunrise to Sunset 8-part timeline with Rahukala in the 6th segment">
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-kumkum"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+            <div class="h-2.5 rounded-sm bg-surface-warm border border-sandalwood"></div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span id="bar-start-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">Sunrise 6:41 AM</span>
+            <span id="bar-end-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">Sunset 6:04 PM</span>
+          </div>
+        </div>
+
+        <!-- Compact Sunrise & Sunset Row -->
+        <div class="grid grid-cols-2 gap-gutter-md items-center">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-saffron" aria-hidden="true">wb_sunny</span>
+            <div class="flex flex-col">
+              <span id="sunrise-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sunrise</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">06:41 AM</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-sandalwood">
+            <span class="material-symbols-outlined text-[20px] text-saffron" aria-hidden="true">nights_stay</span>
+            <div class="flex flex-col">
+              <span id="sunset-label" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sunset</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">06:04 PM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Nitya Parayana (One-Click Daily Audio) Section -->
+      <section aria-label="Nitya Parayana" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="parayana-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nitya Parayana</h2>
+          <span id="parayana-sub" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">One-tap daily audio</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Tile 1: Venkatesha Suprabhatam (Highlighted Today's Morning) -->
+          <div role="button" tabindex="0" data-track-id="suprabhatam" onclick="selectTrack(&#39;suprabhatam&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectTrack(&#39;suprabhatam&#39;);}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="track-card h-full bg-surface border border-saffron rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-component-id="badge-morning" data-component-type="badge" data-component-variant="status" class="self-start inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-saffron-tint text-on-saffron-tint font-label text-label-sm">
+                <span id="morning-tag" data-design-text-token="label-sm">Today&#39;s Morning</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface pt-gutter-xs text-balance">Venkatesha Suprabhatam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">24 min</span>
+              <span id="btn-suprabhatam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tile 2: Hanuman Chalisa -->
+          <div role="button" tabindex="0" data-track-id="hanuman" onclick="selectTrack(&#39;hanuman&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectTrack(&#39;hanuman&#39;);}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="track-card h-full bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Hanuman Chalisa</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಹನುಮಾನ್ ಚಾಲೀಸಾ</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">9 min</span>
+              <span id="btn-hanuman" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tile 3: Vishnu Sahasranama -->
+          <div role="button" tabindex="0" data-track-id="vishnu" onclick="selectTrack(&#39;vishnu&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectTrack(&#39;vishnu&#39;);}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="track-card h-full bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Vishnu Sahasranama</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ವಿಷ್ಣು ಸಹಸ್ರನಾಮ</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">28 min</span>
+              <span id="btn-vishnu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tile 4: Lingashtakam -->
+          <div role="button" tabindex="0" data-track-id="lingashtakam" onclick="selectTrack(&#39;lingashtakam&#39;)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectTrack(&#39;lingashtakam&#39;);}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="track-card h-full bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Lingashtakam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಲಿಂಗಾಷ್ಟಕಂ</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">6 min</span>
+              <span id="btn-lingashtakam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Sticky Mini-Player Bar -->
+    <footer aria-label="Audio Mini-Player" class="sticky bottom-0 z-20 bg-surface border-t border-sandalwood">
+      <!-- Slim Progress Line -->
+      <div class="w-full h-1 bg-surface-warm">
+        <div id="player-progress" class="h-1 bg-saffron w-1/3"></div>
+      </div>
+
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-saffron-tint border border-sandalwood flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-saffron" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p id="player-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Venkatesha Suprabhatam</p>
+            <p id="player-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ • 06:42 / 24:00</p>
+          </div>
+        </div>
+
+        <button id="player-toggle-btn" data-component-id="button-icon-pause" data-component-type="button" data-component-variant="icon" type="button" onclick="togglePlayPause()" aria-label="Pause audio" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span id="player-toggle-icon" class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const tracks = {
+      suprabhatam: {
+        title: 'Venkatesha Suprabhatam',
+        kannada: 'ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ',
+        time: '06:42 / 24:00',
+        progressClass: 'w-1/3'
+      },
+      hanuman: {
+        title: 'Hanuman Chalisa',
+        kannada: 'ಹನುಮಾನ್ ಚಾಲೀಸಾ',
+        time: '02:15 / 09:00',
+        progressClass: 'w-1/4'
+      },
+      vishnu: {
+        title: 'Vishnu Sahasranama',
+        kannada: 'ವಿಷ್ಣು ಸಹಸ್ರನಾಮ',
+        time: '09:30 / 28:00',
+        progressClass: 'w-1/3'
+      },
+      lingashtakam: {
+        title: 'Lingashtakam',
+        kannada: 'ಲಿಂಗಾಷ್ಟಕಂ',
+        time: '01:50 / 06:00',
+        progressClass: 'w-1/3'
+      }
+    };
+
+    let activeTrackId = 'suprabhatam';
+    let isPlaying = true;
+
+    function updatePlayerUI() {
+      const track = tracks[activeTrackId];
+      document.getElementById('player-title').textContent = track.title;
+      document.getElementById('player-subtitle').textContent = `${track.kannada} • ${track.time}`;
+      const progressEl = document.getElementById('player-progress');
+      progressEl.className = `h-1 bg-saffron ${track.progressClass}`;
+
+      const toggleIcon = document.getElementById('player-toggle-icon');
+      const toggleBtn = document.getElementById('player-toggle-btn');
+      toggleIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+      toggleBtn.setAttribute('aria-label', isPlaying ? 'Pause audio' : 'Play audio');
+
+      document.querySelectorAll('.track-card').forEach(card => {
+        const id = card.getAttribute('data-track-id');
+        const iconSpan = document.querySelector(`#btn-${id} .material-symbols-outlined`);
+        if (id === activeTrackId) {
+          card.classList.remove('border-sandalwood');
+          card.classList.add('border-saffron');
+          iconSpan.textContent = isPlaying ? 'pause' : 'play_arrow';
+        } else {
+          card.classList.remove('border-saffron');
+          card.classList.add('border-sandalwood');
+          iconSpan.textContent = 'play_arrow';
+        }
+      });
+    }
+
+    function selectTrack(id) {
+      if (activeTrackId === id) {
+        isPlaying = !isPlaying;
+      } else {
+        activeTrackId = id;
+        isPlaying = true;
+      }
+      updatePlayerUI();
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      updatePlayerUI();
+    }
+
+    const copy = {
+      en: {
+        date: 'Thursday, Dec 24, 2026',
+        city: 'Mysuru',
+        significance: 'Guruvara • Ekadashi Vrata',
+        maasa: 'Margashira Maasa • Shukla Paksha',
+        tithiKicker: 'Tithi',
+        tithiValue: 'Ekadashi',
+        tithiEnd: 'ends 6:42 PM',
+        nakshatraKicker: 'Nakshatra',
+        nakshatraValue: 'Ashwini',
+        nakshatraEnd: 'ends 4:18 PM',
+        rahukala: 'Rahukala',
+        barStart: 'Sunrise 6:41 AM',
+        barEnd: 'Sunset 6:04 PM',
+        sunrise: 'Sunrise',
+        sunset: 'Sunset',
+        parayanaHeading: 'Nitya Parayana',
+        parayanaSub: 'One-tap daily audio',
+        morningTag: "Today's Morning"
+      },
+      kn: {
+        date: 'ಗುರುವಾರ, ಡಿಸೆಂಬರ್ ೨೪, ೨೦೨೬',
+        city: 'ಮೈಸೂರು',
+        significance: 'ಗುರುವಾರ • ಏಕಾದಶಿ ವ್ರತ',
+        maasa: 'ಮಾರ್ಗಶಿರ ಮಾಸ • ಶುಕ್ಲ ಪಕ್ಷ',
+        tithiKicker: 'ತಿಥಿ',
+        tithiValue: 'ಏಕಾದಶಿ',
+        tithiEnd: 'ಸಂಜೆ 6:42 ರವರೆಗೆ',
+        nakshatraKicker: 'ನಕ್ಷತ್ರ',
+        nakshatraValue: 'ಅಶ್ವಿನಿ',
+        nakshatraEnd: 'ಸಂಜೆ 4:18 ರವರೆಗೆ',
+        rahukala: 'ರಾಹುಕಾಲ',
+        barStart: 'ಸೂರ್ಯೋದಯ 6:41 AM',
+        barEnd: 'ಸೂರ್ಯಾಸ್ತ 6:04 PM',
+        sunrise: 'ಸೂರ್ಯೋದಯ',
+        sunset: 'ಸೂರ್ಯಾಸ್ತ',
+        parayanaHeading: 'ನಿತ್ಯ ಪಾರಾಯಣ',
+        parayanaSub: 'ದೈನಂದಿನ ಶ್ಲೋಕಗಳು',
+        morningTag: 'ಇಂದಿನ ಬೆಳಗಿನ ಶ್ಲೋಕ'
+      }
+    };
+
+    function setLanguage(lang) {
+      const c = copy[lang];
+      document.getElementById('top-date').textContent = c.date;
+      document.getElementById('city-label').textContent = c.city;
+      document.getElementById('significance-text').textContent = c.significance;
+      document.getElementById('maasa-header').textContent = c.maasa;
+      document.getElementById('tithi-kicker').textContent = c.tithiKicker;
+      document.getElementById('tithi-value').textContent = c.tithiValue;
+      document.getElementById('tithi-end').textContent = c.tithiEnd;
+      document.getElementById('nakshatra-kicker').textContent = c.nakshatraKicker;
+      document.getElementById('nakshatra-value').textContent = c.nakshatraValue;
+      document.getElementById('nakshatra-end').textContent = c.nakshatraEnd;
+      document.getElementById('rahukala-label').textContent = c.rahukala;
+      document.getElementById('bar-start-label').textContent = c.barStart;
+      document.getElementById('bar-end-label').textContent = c.barEnd;
+      document.getElementById('sunrise-label').textContent = c.sunrise;
+      document.getElementById('sunset-label').textContent = c.sunset;
+      document.getElementById('parayana-heading').textContent = c.parayanaHeading;
+      document.getElementById('parayana-sub').textContent = c.parayanaSub;
+      document.getElementById('morning-tag').textContent = c.morningTag;
+
+      const enBtn = document.getElementById('lang-en');
+      const knBtn = document.getElementById('lang-kn');
+      if (lang === 'en') {
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      } else {
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      }
+    }
+  </script>
+
+
+</body></html>

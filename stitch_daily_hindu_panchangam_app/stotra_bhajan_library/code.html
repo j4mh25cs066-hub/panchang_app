@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stotra &amp; Bhajan Library — Tadapatra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FCF8F0',
+        'on-background': '#2E1F14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2E1F14',
+        'on-surface-muted': '#6B584A',
+        'surface-warm': '#F7EFE1',
+        'sandalwood': '#E8DCC8',
+        'saffron': '#C05621',
+        'on-saffron': '#FFFFFF',
+        'saffron-tint': '#FFEDE7',
+        'on-saffron-tint': '#581E00',
+        'kumkum': '#9B2C2C',
+        'on-kumkum': '#FFFFFF',
+        'kumkum-tint': '#FFEDEB',
+        'on-kumkum-tint': '#67020C',
+        'marigold': '#D97706',
+        'on-marigold': '#2E1F14',
+        'marigold-tint': '#FFEDE3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: "PT Sans", "Noto Sans Kannada", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../daily-panchangam/DailyPanchangam.html" aria-label="Back to Daily Panchangam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-sandalwood text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Stotra Library</h1>
+            <p id="page-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">ಸ್ತೋತ್ರ ಮತ್ತು ಭಜನೆಗಳು</p>
+          </div>
+        </div>
+
+        <!-- EN / ಕನ್ನಡ Toggle Pill -->
+        <div role="group" aria-label="Language switch" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-sandalwood">
+          <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button id="lang-kn" type="button" onclick="setLanguage(&#39;kn&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter audio library">
+        <button type="button" onclick="setFilter(&#39;all&#39;, this)" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button type="button" onclick="setFilter(&#39;guruvara&#39;, this)" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm">
+          <span data-design-text-token="label-md">Guruvara</span>
+        </button>
+        <button type="button" onclick="setFilter(&#39;morning&#39;, this)" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm">
+          <span data-design-text-token="label-md">Morning</span>
+        </button>
+        <button type="button" onclick="setFilter(&#39;offline&#39;, this)" class="filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm">
+          <span data-design-text-token="label-md">Saved Offline</span>
+        </button>
+      </div>
+
+      <!-- Featured Guruvara Special Card -->
+      <section aria-label="Today&#39;s Guruvara Special" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-saffron rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="self-start inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-saffron-tint text-on-saffron-tint font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px] text-saffron" aria-hidden="true">wb_twilight</span>
+            <span id="special-tag" data-design-text-token="label-sm">Guruvara Special</span>
+          </span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Raghavendra Stotra</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ರಾಘವೇಂದ್ರ ಸ್ತೋತ್ರ • 12 min</p>
+        </div>
+
+        <button type="button" onclick="playLibraryTrack(&#39;Raghavendra Stotra&#39;, &#39;ರಾಘವೇಂದ್ರ ಸ್ತೋತ್ರ&#39;, &#39;00:00 / 12:00&#39;)" aria-label="Play Raghavendra Stotra" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+        </button>
+      </section>
+
+      <!-- Stotra & Bhajan List Card -->
+      <section aria-label="All Stotras and Bhajans" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="list-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sacred Chants &amp; Bhajans</h2>
+          <span id="track-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">6 tracks</span>
+        </div>
+
+        <div class="bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+
+          <!-- Row 1: Venkatesha Suprabhatam -->
+          <div data-tags="morning offline" class="library-row pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Venkatesha Suprabhatam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ • 24 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Saved offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-saffron-tint text-saffron">
+                <span class="material-symbols-outlined text-[18px]">download_done</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Venkatesha Suprabhatam&#39;, &#39;ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ&#39;, &#39;06:42 / 24:00&#39;)" aria-label="Play Venkatesha Suprabhatam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Vishnu Sahasranama -->
+          <div data-tags="guruvara morning offline" class="library-row pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vishnu Sahasranama</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ವಿಷ್ಣು ಸಹಸ್ರನಾಮ • 28 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Saved offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-saffron-tint text-saffron">
+                <span class="material-symbols-outlined text-[18px]">download_done</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Vishnu Sahasranama&#39;, &#39;ವಿಷ್ಣು ಸಹಸ್ರನಾಮ&#39;, &#39;09:30 / 28:00&#39;)" aria-label="Play Vishnu Sahasranama" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 3: Hanuman Chalisa -->
+          <div data-tags="morning" class="library-row pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hanuman Chalisa</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ಹನುಮಾನ್ ಚಾಲೀಸಾ • 9 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Save offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Hanuman Chalisa&#39;, &#39;ಹನುಮಾನ್ ಚಾಲೀಸಾ&#39;, &#39;02:15 / 09:00&#39;)" aria-label="Play Hanuman Chalisa" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 4: Dasara Padagalu -->
+          <div data-tags="guruvara" class="library-row pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Purandara Dasa Krithis</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ಪುರಂದರ ದಾಸರ ಪದಗಳು • 18 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Save offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Purandara Dasa Krithis&#39;, &#39;ಪುರಂದರ ದಾಸರ ಪದಗಳು&#39;, &#39;00:00 / 18:00&#39;)" aria-label="Play Purandara Dasa Krithis" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 5: Mahalakshmi Ashtakam -->
+          <div data-tags="morning" class="library-row pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mahalakshmi Ashtakam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ಮಹಾಲಕ್ಷ್ಮಿ ಅಷ್ಟಕಂ • 7 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Save offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Mahalakshmi Ashtakam&#39;, &#39;ಮಹಾಲಕ್ಷ್ಮಿ ಅಷ್ಟಕಂ&#39;, &#39;00:00 / 07:00&#39;)" aria-label="Play Mahalakshmi Ashtakam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 6: Lingashtakam -->
+          <div data-tags="offline" class="library-row flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lingashtakam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ಲಿಂಗಾಷ್ಟಕಂ • 6 min</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button type="button" onclick="toggleDownload(this)" aria-label="Saved offline" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-saffron-tint text-saffron">
+                <span class="material-symbols-outlined text-[18px]">download_done</span>
+              </button>
+              <button type="button" onclick="playLibraryTrack(&#39;Lingashtakam&#39;, &#39;ಲಿಂಗಾಷ್ಟಕಂ&#39;, &#39;01:50 / 06:00&#39;)" aria-label="Play Lingashtakam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-marigold text-on-marigold">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Mini-Player Bar -->
+    <footer aria-label="Audio Mini-Player" class="sticky bottom-0 z-20 bg-surface border-t border-sandalwood">
+      <div class="w-full h-1 bg-surface-warm">
+        <div class="h-1 bg-saffron w-1/3"></div>
+      </div>
+
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../audio-player/FullAudioPlayer.html" class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-saffron-tint border border-sandalwood flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-saffron" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p id="player-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Venkatesha Suprabhatam</p>
+            <p id="player-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ • 06:42 / 24:00</p>
+          </div>
+        </a>
+
+        <button id="player-toggle-btn" data-component-id="button-icon-pause" data-component-type="button" data-component-variant="icon" type="button" onclick="togglePlayPause()" aria-label="Pause audio" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span id="player-toggle-icon" class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let isPlaying = true;
+
+    function playLibraryTrack(title, kn, time) {
+      document.getElementById('player-title').textContent = title;
+      document.getElementById('player-subtitle').textContent = `${kn} • ${time}`;
+      isPlaying = true;
+      document.getElementById('player-toggle-icon').textContent = 'pause';
+      document.getElementById('player-toggle-btn').setAttribute('aria-label', 'Pause audio');
+    }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      document.getElementById('player-toggle-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('player-toggle-btn').setAttribute('aria-label', isPlaying ? 'Pause audio' : 'Play audio');
+    }
+
+    function toggleDownload(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isSaved = icon.textContent.trim() === 'download_done';
+      if (isSaved) {
+        icon.textContent = 'download';
+        btn.className = 'inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface-muted hover:text-on-surface';
+        btn.setAttribute('aria-label', 'Save offline');
+      } else {
+        icon.textContent = 'download_done';
+        btn.className = 'inline-flex items-center justify-center w-9 h-9 rounded-full bg-saffron-tint text-saffron';
+        btn.setAttribute('aria-label', 'Saved offline');
+      }
+    }
+
+    function setFilter(tag, clickedBtn) {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.className = 'filter-pill px-gutter-md py-gutter-xs rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm';
+      });
+      clickedBtn.className = 'filter-pill px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+
+      let visibleCount = 0;
+      document.querySelectorAll('.library-row').forEach(row => {
+        const tags = row.getAttribute('data-tags') || '';
+        const show = tag === 'all' || tags.includes(tag);
+        row.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      document.getElementById('track-count').textContent = `${visibleCount} ${visibleCount === 1 ? 'track' : 'tracks'}`;
+    }
+
+    const copy = {
+      en: {
+        title: 'Stotra Library',
+        subtitle: 'ಸ್ತೋತ್ರ ಮತ್ತು ಭಜನೆಗಳು',
+        specialTag: 'Guruvara Special',
+        listHeading: 'Sacred Chants & Bhajans'
+      },
+      kn: {
+        title: 'ಸ್ತೋತ್ರ ಭಂಡಾರ',
+        subtitle: 'ದೈನಂದಿನ ಪಾರಾಯಣ ಮತ್ತು ಭಜನೆಗಳು',
+        specialTag: 'ಗುರುವಾರದ ವಿಶೇಷ',
+        listHeading: 'ಪವಿತ್ರ ಶ್ಲೋಕಗಳು'
+      }
+    };
+
+    function setLanguage(lang) {
+      const c = copy[lang];
+      document.getElementById('page-title').textContent = c.title;
+      document.getElementById('page-subtitle').textContent = c.subtitle;
+      document.getElementById('special-tag').textContent = c.specialTag;
+      document.getElementById('list-heading').textContent = c.listHeading;
+
+      const enBtn = document.getElementById('lang-en');
+      const knBtn = document.getElementById('lang-kn');
+      if (lang === 'en') {
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      } else {
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      }
+    }
+  </script>
+
+
+</body></html>

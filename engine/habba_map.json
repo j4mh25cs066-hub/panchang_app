@@ -1,0 +1,93 @@
+{
+  "rules_version": "1.0.0",
+  "habbas": [
+    {
+      "maasa": "Chaitra",
+      "paksha": "Shukla",
+      "tithi": 1,
+      "window": "sunrise",
+      "name": "Ugadi",
+      "name_kn": "ಯುಗಾದಿ"
+    },
+    {
+      "maasa": "Chaitra",
+      "paksha": "Shukla",
+      "tithi": 9,
+      "window": "madhyahna",
+      "name": "Sri Rama Navami",
+      "name_kn": "ಶ್ರೀ ರಾಮ ನವಮಿ"
+    },
+    {
+      "maasa": "Vaishakha",
+      "paksha": "Shukla",
+      "tithi": 3,
+      "window": "sunrise",
+      "name": "Akshaya Tritiya",
+      "name_kn": "ಅಕ್ಷಯ ತೃತೀಯ"
+    },
+    {
+      "maasa": "Shravana",
+      "paksha": "Shukla",
+      "tithi": 5,
+      "window": "sunrise",
+      "name": "Nagara Panchami",
+      "name_kn": "ನಾಗರ ಪಂಚಮಿ"
+    },
+    {
+      "maasa": "Shravana",
+      "paksha": "Krishna",
+      "tithi": 8,
+      "window": "nishita",
+      "name": "Sri Krishna Janmashtami",
+      "name_kn": "ಶ್ರೀ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ"
+    },
+    {
+      "maasa": "Bhadrapada",
+      "paksha": "Shukla",
+      "tithi": 4,
+      "window": "madhyahna",
+      "name": "Ganesha Chaturthi",
+      "name_kn": "ಗಣೇಶ ಚತುರ್ಥಿ"
+    },
+    {
+      "maasa": "Ashwayuja",
+      "paksha": "Shukla",
+      "tithi": 10,
+      "window": "aparanha",
+      "name": "Vijayadashami",
+      "name_kn": "ವಿಜಯದಶಮಿ"
+    },
+    {
+      "maasa": "Ashwayuja",
+      "paksha": "Krishna",
+      "tithi": 14,
+      "window": "arunodaya",
+      "name": "Naraka Chaturdashi",
+      "name_kn": "ನರಕ ಚತುರ್ದಶಿ"
+    },
+    {
+      "maasa": "Ashwayuja",
+      "paksha": "Krishna",
+      "tithi": 15,
+      "window": "pradosha",
+      "name": "Deepavali Lakshmi Puja",
+      "name_kn": "ದೀಪಾವಳಿ ಲಕ್ಷ್ಮೀ ಪೂಜೆ"
+    },
+    {
+      "maasa": "Kartika",
+      "paksha": "Shukla",
+      "tithi": 1,
+      "window": "sunrise",
+      "name": "Balipadyami",
+      "name_kn": "ಬಲಿಪಾಡ್ಯಮಿ"
+    },
+    {
+      "maasa": "Magha",
+      "paksha": "Krishna",
+      "tithi": 14,
+      "window": "nishita",
+      "name": "Maha Shivaratri",
+      "name_kn": "ಮಹಾ ಶಿವರಾತ್ರಿ"
+    }
+  ]
+}

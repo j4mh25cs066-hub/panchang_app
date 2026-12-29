@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Flutter & Android build outputs
+build/
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins-dependencies
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/.gradle/
+*.apk
+*.aab
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.idea/

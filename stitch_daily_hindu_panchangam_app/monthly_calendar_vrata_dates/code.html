@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Calendar &amp; Vrata Dates — Tadapatra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FCF8F0',
+        'on-background': '#2E1F14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2E1F14',
+        'on-surface-muted': '#6B584A',
+        'surface-warm': '#F7EFE1',
+        'sandalwood': '#E8DCC8',
+        'saffron': '#C05621',
+        'on-saffron': '#FFFFFF',
+        'saffron-tint': '#FFEDE7',
+        'on-saffron-tint': '#581E00',
+        'kumkum': '#9B2C2C',
+        'on-kumkum': '#FFFFFF',
+        'kumkum-tint': '#FFEDEB',
+        'on-kumkum-tint': '#67020C',
+        'marigold': '#D97706',
+        'on-marigold': '#2E1F14',
+        'marigold-tint': '#FFEDE3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: "PT Sans", "Noto Sans Kannada", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../daily-panchangam/DailyPanchangam.html" aria-label="Back to Daily Panchangam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-sandalwood text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">December 2026</h1>
+            <p id="maasa-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Karthika – Margashira</p>
+          </div>
+        </div>
+
+        <!-- EN / ಕನ್ನಡ Toggle Pill -->
+        <div role="group" aria-label="Language switch" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-sandalwood">
+          <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">EN</span>
+          </button>
+          <button id="lang-kn" type="button" onclick="setLanguage(&#39;kn&#39;)" class="px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span data-design-text-token="label-md">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Calendar Card -->
+      <section aria-label="Monthly Panchangam Calendar" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Month Navigation Row -->
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-sandalwood">
+          <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-saffron-tint">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+          </button>
+          <span id="calendar-month-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Margashira • Dec 2026</span>
+          <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-warm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-saffron-tint">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-gutter-xs text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-kumkum py-gutter-xs">SUN</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">MON</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">TUE</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">WED</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">THU</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">FRI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted py-gutter-xs">SAT</span>
+        </div>
+
+        <!-- 7-Column Date Grid (Dec 1, 2026 = Tuesday) -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs">
+          <!-- Leading empty slots (Sun, Mon) -->
+          <div class="min-h-[44px]"></div>
+          <div class="min-h-[44px]"></div>
+
+          <!-- Dec 1 - 31 rendered cleanly -->
+          <button type="button" onclick="selectDay(1)" data-day="1" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">1</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-saffron" aria-label="Festival"></span>
+          </button>
+          <button type="button" onclick="selectDay(2)" data-day="2" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">2</span>
+          </button>
+          <button type="button" onclick="selectDay(3)" data-day="3" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">3</span>
+          </button>
+          <button type="button" onclick="selectDay(4)" data-day="4" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">4</span>
+          </button>
+          <button type="button" onclick="selectDay(5)" data-day="5" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">5</span>
+          </button>
+
+          <button type="button" onclick="selectDay(6)" data-day="6" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-kumkum hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">6</span>
+          </button>
+          <button type="button" onclick="selectDay(7)" data-day="7" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">7</span>
+          </button>
+          <button type="button" onclick="selectDay(8)" data-day="8" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">8</span>
+          </button>
+          <button type="button" onclick="selectDay(9)" data-day="9" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">9</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-kumkum" aria-label="Ekadashi Vrata"></span>
+          </button>
+          <button type="button" onclick="selectDay(10)" data-day="10" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">10</span>
+          </button>
+          <button type="button" onclick="selectDay(11)" data-day="11" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">11</span>
+          </button>
+          <button type="button" onclick="selectDay(12)" data-day="12" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">12</span>
+          </button>
+
+          <button type="button" onclick="selectDay(13)" data-day="13" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-kumkum hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">13</span>
+          </button>
+          <button type="button" onclick="selectDay(14)" data-day="14" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">14</span>
+          </button>
+          <button type="button" onclick="selectDay(15)" data-day="15" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">15</span>
+          </button>
+          <button type="button" onclick="selectDay(16)" data-day="16" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">16</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-kumkum" aria-label="Amavasya"></span>
+          </button>
+          <button type="button" onclick="selectDay(17)" data-day="17" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">17</span>
+          </button>
+          <button type="button" onclick="selectDay(18)" data-day="18" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">18</span>
+          </button>
+          <button type="button" onclick="selectDay(19)" data-day="19" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">19</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-saffron" aria-label="Sankashti"></span>
+          </button>
+
+          <button type="button" onclick="selectDay(20)" data-day="20" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-kumkum hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">20</span>
+          </button>
+          <button type="button" onclick="selectDay(21)" data-day="21" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">21</span>
+          </button>
+          <button type="button" onclick="selectDay(22)" data-day="22" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">22</span>
+          </button>
+          <button type="button" onclick="selectDay(23)" data-day="23" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">23</span>
+          </button>
+          <button type="button" onclick="selectDay(24)" data-day="24" class="day-cell min-h-[44px] rounded-md bg-saffron text-on-saffron flex flex-col items-center justify-center gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">24</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-surface" aria-label="Today Ekadashi Vrata"></span>
+          </button>
+          <button type="button" onclick="selectDay(25)" data-day="25" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">25</span>
+          </button>
+          <button type="button" onclick="selectDay(26)" data-day="26" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">26</span>
+          </button>
+
+          <button type="button" onclick="selectDay(27)" data-day="27" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-kumkum hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">27</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-kumkum" aria-label="Pradosha Vrata"></span>
+          </button>
+          <button type="button" onclick="selectDay(28)" data-day="28" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">28</span>
+          </button>
+          <button type="button" onclick="selectDay(29)" data-day="29" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">29</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-saffron" aria-label="Margashira Purnima"></span>
+          </button>
+          <button type="button" onclick="selectDay(30)" data-day="30" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">30</span>
+          </button>
+          <button type="button" onclick="selectDay(31)" data-day="31" class="day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface hover:bg-surface-warm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">31</span>
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="pt-gutter-md border-t border-sandalwood flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-kumkum" aria-hidden="true"></span>
+            <span id="legend-vrata" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Vrata / Ekadashi</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-saffron" aria-hidden="true"></span>
+            <span id="legend-festival" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Festival / Purnima</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vrata & Festival Dates List -->
+      <section aria-label="Vrata and Festival Dates" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 id="vrata-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Vrata &amp; Festival Dates</h2>
+          <span id="vrata-sub" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">4 upcoming</span>
+        </div>
+
+        <div class="bg-surface border border-sandalwood rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Item 1: Dec 24 (Today) -->
+          <div class="pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-kumkum-tint border border-sandalwood flex flex-col items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-kumkum-tint uppercase">DEC</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-kumkum-tint tabular-nums">24</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-gutter-xs">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ekadashi Vrata</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-saffron-tint text-on-saffron-tint font-label text-label-sm">
+                    <span id="today-pill" data-design-text-token="label-sm">Today</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಏಕಾದಶಿ ವ್ರತ • Guruvara</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-kumkum" aria-hidden="true">brightness_5</span>
+          </div>
+
+          <!-- Item 2: Dec 27 -->
+          <div class="pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-kumkum-tint border border-sandalwood flex flex-col items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-kumkum-tint uppercase">DEC</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-kumkum-tint tabular-nums">27</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pradosha Vrata</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಪ್ರದೋಷ ವ್ರತ • Bhanuvara</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">wb_twilight</span>
+          </div>
+
+          <!-- Item 3: Dec 29 -->
+          <div class="pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-saffron-tint border border-sandalwood flex flex-col items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-saffron-tint uppercase">DEC</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-saffron-tint tabular-nums">29</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Margashira Purnima</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಮಾರ್ಗಶಿರ ಹುಣ್ಣಿಮೆ • Dattatreya Jayanti</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-saffron" aria-hidden="true">circle</span>
+          </div>
+
+          <!-- Item 4: Jan 02 -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-md bg-saffron-tint border border-sandalwood flex flex-col items-center justify-center shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-saffron-tint uppercase">JAN</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-saffron-tint tabular-nums">02</span>
+              </div>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sankashti Chaturthi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">ಸಂಕಷ್ಟಿ ಚತುರ್ಥಿ • Moonrise 8:48 PM</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">nights_stay</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    let selectedDay = 24;
+
+    function selectDay(day) {
+      selectedDay = day;
+      document.querySelectorAll('.day-cell').forEach(cell => {
+        const d = Number(cell.getAttribute('data-day'));
+        const isSunday = [6, 13, 20, 27].includes(d);
+        if (d === selectedDay) {
+          cell.className = 'day-cell min-h-[44px] rounded-md bg-saffron text-on-saffron flex flex-col items-center justify-center gap-gutter-xs';
+        } else {
+          cell.className = `day-cell min-h-[44px] rounded-md flex flex-col items-center justify-center gap-gutter-xs ${isSunday ? 'text-kumkum' : 'text-on-surface'} hover:bg-surface-warm`;
+        }
+      });
+    }
+
+    const copy = {
+      en: {
+        title: 'December 2026',
+        maasa: 'Karthika – Margashira',
+        monthLabel: 'Margashira • Dec 2026',
+        legendVrata: 'Vrata / Ekadashi',
+        legendFestival: 'Festival / Purnima',
+        vrataHeading: 'Vrata & Festival Dates',
+        vrataSub: '4 upcoming',
+        todayPill: 'Today'
+      },
+      kn: {
+        title: 'ಡಿಸೆಂಬರ್ ೨೦೨೬',
+        maasa: 'ಕಾರ್ತಿಕ – ಮಾರ್ಗಶಿರ',
+        monthLabel: 'ಮಾರ್ಗಶಿರ • ಡಿಸೆಂಬರ್ ೨೦೨೬',
+        legendVrata: 'ವ್ರತ / ಏಕಾದಶಿ',
+        legendFestival: 'ಹಬ್ಬ / ಹುಣ್ಣಿಮೆ',
+        vrataHeading: 'ವ್ರತ ಮತ್ತು ಹಬ್ಬದ ದಿನಗಳು',
+        vrataSub: 'ಮುಂಬರುವ ೪ ದಿನಗಳು',
+        todayPill: 'ಇಂದು'
+      }
+    };
+
+    function setLanguage(lang) {
+      const c = copy[lang];
+      document.getElementById('page-title').textContent = c.title;
+      document.getElementById('maasa-subtitle').textContent = c.maasa;
+      document.getElementById('calendar-month-label').textContent = c.monthLabel;
+      document.getElementById('legend-vrata').textContent = c.legendVrata;
+      document.getElementById('legend-festival').textContent = c.legendFestival;
+      document.getElementById('vrata-heading').textContent = c.vrataHeading;
+      document.getElementById('vrata-sub').textContent = c.vrataSub;
+      document.getElementById('today-pill').textContent = c.todayPill;
+
+      const enBtn = document.getElementById('lang-en');
+      const knBtn = document.getElementById('lang-kn');
+      if (lang === 'en') {
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      } else {
+        knBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-md transition-colors duration-state-change ease-state-change';
+        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-md transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      }
+    }
+  </script>
+
+
+</body></html>

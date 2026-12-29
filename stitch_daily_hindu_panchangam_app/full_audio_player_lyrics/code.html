@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Audio Player &amp; Lyrics — Tadapatra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#FCF8F0',
+        'on-background': '#2E1F14',
+        'surface': '#FFFFFF',
+        'on-surface': '#2E1F14',
+        'on-surface-muted': '#6B584A',
+        'surface-warm': '#F7EFE1',
+        'sandalwood': '#E8DCC8',
+        'saffron': '#C05621',
+        'on-saffron': '#FFFFFF',
+        'saffron-tint': '#FFEDE7',
+        'on-saffron-tint': '#581E00',
+        'kumkum': '#9B2C2C',
+        'on-kumkum': '#FFFFFF',
+        'kumkum-tint': '#FFEDEB',
+        'on-kumkum-tint': '#67020C',
+        'marigold': '#D97706',
+        'on-marigold': '#2E1F14',
+        'marigold-tint': '#FFEDE3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: "PT Sans", "Noto Sans Kannada", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../daily-panchangam/DailyPanchangam.html" aria-label="Back to Daily Panchangam" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-sandalwood text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+        <span class="material-symbols-outlined text-[22px]">keyboard_arrow_down</span>
+      </a>
+
+      <div class="flex flex-col items-center">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Nitya Parayana</span>
+      </div>
+
+      <!-- Script Switcher Pill: Both / EN / ಕನ್ನಡ -->
+      <div role="group" aria-label="Lyrics script" class="inline-flex items-center p-gutter-xs rounded-full bg-surface border border-sandalwood">
+        <button id="script-both" type="button" onclick="setScript(&#39;both&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm">Both</span>
+        </button>
+        <button id="script-kn" type="button" onclick="setScript(&#39;kn&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-sm">ಕನ್ನಡ</span>
+        </button>
+        <button id="script-en" type="button" onclick="setScript(&#39;en&#39;)" class="px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-surface">
+          <span data-design-text-token="label-sm">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-section flex flex-col gap-gutter-lg">
+
+      <!-- Track Header Block -->
+      <section aria-label="Track details" class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-xs">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-saffron-tint text-on-saffron-tint border border-sandalwood font-label text-label-md">
+          <span class="material-symbols-outlined text-[15px] text-saffron" aria-hidden="true">wb_twilight</span>
+          <span data-design-text-token="label-md">Today&#39;s Morning • Guruvara</span>
+        </span>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">Venkatesha Suprabhatam</h1>
+
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">
+          ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತಂ • Morning Stotra
+        </p>
+      </section>
+
+      <!-- Synchronized Lyrics Card -->
+      <section aria-label="Synchronized lyrics" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-sandalwood rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-md border-b border-sandalwood flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-saffron" aria-hidden="true">menu_book</span>
+            <h2 id="verse-counter" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+              Verse 1 of 29
+            </h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+            Tap any verse to jump
+          </span>
+        </header>
+
+        <!-- Verse 1 (Active Highlighted) -->
+        <article id="verse-1" role="button" tabindex="0" onclick="selectVerse(1)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectVerse(1);}" class="verse-item bg-saffron-tint border border-sandalwood rounded-md p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-saffron-tint uppercase tracking-wider">Shloka 01 • Playing</span>
+            <span class="material-symbols-outlined text-[16px] text-saffron" aria-hidden="true">graphic_eq</span>
+          </div>
+
+          <p data-design-text-token="title-md" class="lyric-kn font-title text-title-md text-on-surface leading-relaxed text-balance">
+            ಕೌಸಲ್ಯಾ ಸುಪ್ರಜಾ ರಾಮ ಪೂರ್ವಾ ಸಂಧ್ಯಾ ಪ್ರವರ್ತತೇ ।<br>
+            ಉತ್ತಿಷ್ಠ ನರಶಾರ್ದೂಲ ಕರ್ತವ್ಯಂ ದೈವಮಾಹ್ನಿಕಮ್ ॥
+          </p>
+
+          <p data-design-text-token="body-lg" class="lyric-en font-body text-body-lg text-on-surface leading-relaxed">
+            Kausalyā suprajā Rāma pūrvā sandhyā pravartate |<br>
+            Uttiṣṭha naraśārdūla kartavyaṁ daivamāhnikam ||
+          </p>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted pt-gutter-xs border-t border-sandalwood text-pretty">
+            O Rama, noble son of Kausalya, the eastern dawn is breaking. Arise to perform the sacred morning duties.
+          </p>
+        </article>
+
+        <!-- Verse 2 -->
+        <article id="verse-2" role="button" tabindex="0" onclick="selectVerse(2)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectVerse(2);}" class="verse-item pb-gutter-lg border-b border-sandalwood flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Shloka 02</span>
+
+          <p data-design-text-token="title-md" class="lyric-kn font-title text-title-md text-on-surface leading-relaxed">
+            ಉತ್ತಿಷ್ಠೋತ್ತಿಷ್ಠ ಗೋವಿಂದ ಉತ್ತಿಷ್ಠ ಗರುಡಧ್ವಜ ।<br>
+            ಉತ್ತಿಷ್ಠ ಕಮಲಾಕಾಂತ ತ್ರೈಲೋಕ್ಯಂ ಮಂಗಳಂ ಕುರು ॥
+          </p>
+
+          <p data-design-text-token="body-md" class="lyric-en font-body text-body-md text-on-surface-muted leading-relaxed">
+            Uttiṣṭhottiṣṭha Govinda uttiṣṭha Garuḍadhvaja |<br>
+            Uttiṣṭha Kamalākānta trailokyaṁ maṅgaḷaṁ kuru ||
+          </p>
+        </article>
+
+        <!-- Verse 3 -->
+        <article id="verse-3" role="button" tabindex="0" onclick="selectVerse(3)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();selectVerse(3);}" class="verse-item flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Shloka 03</span>
+
+          <p data-design-text-token="title-md" class="lyric-kn font-title text-title-md text-on-surface leading-relaxed">
+            ಮಾತಃ ಸಮಸ್ತ ಜಗತಾಂ ಮಧುಕೈಟಭಾರೇಃ<br>
+            ವಕ್ಷೋವಿಹಾರಿಣಿ ಮನೋಹರ ದಿವ್ಯಮೂರ್ತೇ ।
+          </p>
+
+          <p data-design-text-token="body-md" class="lyric-en font-body text-body-md text-on-surface-muted leading-relaxed">
+            Mātaḥ samasta jagatāṁ Madhukaiṭabhāreḥ<br>
+            Vakṣovihāriṇi manohara divyamūrte |
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Sticky Audio Transport Bar -->
+    <footer aria-label="Audio playback controls" class="sticky bottom-0 z-20 bg-surface border-t border-sandalwood px-page-margin pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Progress Scrubber -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="w-full h-1.5 rounded-full bg-surface-warm">
+          <div class="h-1.5 rounded-full bg-saffron w-1/3"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">06:42</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-muted tabular-nums">24:00</span>
+        </div>
+      </div>
+
+      <!-- Transport Buttons -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button id="repeat-btn" type="button" onclick="toggleRepeat()" aria-label="Repeat track" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface-muted transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span class="material-symbols-outlined text-[22px]">repeat</span>
+        </button>
+
+        <button type="button" aria-label="Rewind 10 seconds" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span class="material-symbols-outlined text-[26px]">replay_10</span>
+        </button>
+
+        <button id="main-play-btn" data-component-id="button-icon-pause" data-component-type="button" data-component-variant="icon" type="button" onclick="togglePlayback()" aria-label="Pause audio" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-marigold text-on-marigold transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span id="main-play-icon" class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+        </button>
+
+        <button type="button" aria-label="Forward 10 seconds" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span class="material-symbols-outlined text-[26px]">forward_10</span>
+        </button>
+
+        <button id="speed-btn" type="button" onclick="cycleSpeed()" aria-label="Playback speed" class="inline-flex items-center justify-center min-w-[44px] h-11 px-gutter-sm rounded-full bg-surface border border-sandalwood text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron">
+          <span id="speed-label" data-design-text-token="label-md" class="tabular-nums">1.0x</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    let isPlaying = true;
+    let isRepeat = false;
+    const speeds = ['1.0x', '0.9x', '1.2x'];
+    let speedIdx = 0;
+
+    function togglePlayback() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById('main-play-icon');
+      const btn = document.getElementById('main-play-btn');
+      icon.textContent = isPlaying ? 'pause' : 'play_arrow';
+      btn.setAttribute('aria-label', isPlaying ? 'Pause audio' : 'Play audio');
+    }
+
+    function toggleRepeat() {
+      isRepeat = !isRepeat;
+      const btn = document.getElementById('repeat-btn');
+      btn.className = isRepeat
+        ? 'inline-flex items-center justify-center w-11 h-11 rounded-full bg-saffron-tint text-saffron transition-colors duration-state-change ease-state-change'
+        : 'inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface text-on-surface-muted transition-colors duration-state-change ease-state-change hover:bg-surface-warm';
+    }
+
+    function cycleSpeed() {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      document.getElementById('speed-label').textContent = speeds[speedIdx];
+    }
+
+    function setScript(mode) {
+      const knEls = document.querySelectorAll('.lyric-kn');
+      const enEls = document.querySelectorAll('.lyric-en');
+
+      knEls.forEach(el => el.classList.toggle('hidden', mode === 'en'));
+      enEls.forEach(el => el.classList.toggle('hidden', mode === 'kn'));
+
+      ['both', 'kn', 'en'].forEach(id => {
+        const btn = document.getElementById(`script-${id}`);
+        btn.className = id === mode
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-saffron text-on-saffron font-label text-label-sm transition-colors duration-state-change ease-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded-full bg-surface text-on-surface-muted font-label text-label-sm transition-colors duration-state-change ease-state-change hover:text-on-surface';
+      });
+    }
+
+    function selectVerse(num) {
+      document.getElementById('verse-counter').textContent = `Verse ${num} of 29`;
+      [1, 2, 3].forEach(i => {
+        const el = document.getElementById(`verse-${i}`);
+        if (i === num) {
+          el.classList.add('bg-saffron-tint', 'border', 'border-sandalwood', 'rounded-md', 'p-gutter-lg');
+          el.classList.remove('pb-gutter-lg', 'border-b');
+        } else {
+          el.classList.remove('bg-saffron-tint', 'border', 'rounded-md', 'p-gutter-lg');
+          if (i < 3) {
+            el.classList.add('pb-gutter-lg', 'border-b', 'border-sandalwood');
+          }
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
