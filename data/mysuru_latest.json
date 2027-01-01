@@ -5,53 +5,11 @@
     "lon": 76.6394,
     "alt_m": 770.0
   },
-  "generated_at_ist": "2026-12-31T05:53:22+05:30",
+  "generated_at_ist": "2027-01-01T05:38:42+05:30",
   "rules_version": "1.0.0",
-  "content_hash": "85602deacbdf82af1fb2606925a46ddce5a5920a07b64519a1cb098f9f69b362",
+  "content_hash": "3365e546602e11c45bf3a0d1c13cecd5ce61540eb8dfec14f8eab72a7d5c5488",
   "last_sent_hash": null,
   "today": {
-    "date": "2026-12-31",
-    "vara": "Guruvara",
-    "maasa": "Margashira",
-    "paksha": "Krishna",
-    "dinnada_tithi": {
-      "name": "Ashtami",
-      "name_kn": "ಅಷ್ಟಮಿ",
-      "number": 23,
-      "ends_ist": "2026-12-31T12:32:56+05:30"
-    },
-    "dinnada_nakshatra": {
-      "name": "Hasta",
-      "name_kn": "ಹಸ್ತ",
-      "number": 13,
-      "ends_ist": "2026-12-31T16:13:42+05:30"
-    },
-    "rahukala": {
-      "start": "2026-12-31T13:51:56+05:30",
-      "end": "2026-12-31T15:17:33+05:30",
-      "slot_index": 5
-    },
-    "yamaganda": {
-      "start": "2026-12-31T06:43:51+05:30",
-      "end": "2026-12-31T08:09:28+05:30",
-      "slot_index": 0
-    },
-    "gulika": {
-      "start": "2026-12-31T09:35:05+05:30",
-      "end": "2026-12-31T11:00:42+05:30",
-      "slot_index": 2
-    },
-    "sunrise": "2026-12-31T06:43:51+05:30",
-    "sunset": "2026-12-31T18:08:47+05:30",
-    "moonrise": "2026-12-31T00:20:20+05:30",
-    "moon_illumination": 0.474,
-    "kshaya_tithi": false,
-    "kshaya_tithi_note": null,
-    "significance": [],
-    "rules_version": "1.0.0",
-    "content_hash": "85602deacbdf82af1fb2606925a46ddce5a5920a07b64519a1cb098f9f69b362"
-  },
-  "tomorrow": {
     "date": "2027-01-01",
     "vara": "Shukravara",
     "maasa": "Margashira",
@@ -92,5 +50,47 @@
     "significance": [],
     "rules_version": "1.0.0",
     "content_hash": "3365e546602e11c45bf3a0d1c13cecd5ce61540eb8dfec14f8eab72a7d5c5488"
+  },
+  "tomorrow": {
+    "date": "2027-01-02",
+    "vara": "Shanivara",
+    "maasa": "Margashira",
+    "paksha": "Krishna",
+    "dinnada_tithi": {
+      "name": "Dashami",
+      "name_kn": "ದಶಮಿ",
+      "number": 25,
+      "ends_ist": "2027-01-02T14:24:41+05:30"
+    },
+    "dinnada_nakshatra": {
+      "name": "Swati",
+      "name_kn": "ಸ್ವಾತಿ",
+      "number": 15,
+      "ends_ist": "2027-01-02T19:19:50+05:30"
+    },
+    "rahukala": {
+      "start": "2027-01-02T09:35:57+05:30",
+      "end": "2027-01-02T11:01:37+05:30",
+      "slot_index": 2
+    },
+    "yamaganda": {
+      "start": "2027-01-02T13:52:55+05:30",
+      "end": "2027-01-02T15:18:35+05:30",
+      "slot_index": 5
+    },
+    "gulika": {
+      "start": "2027-01-02T06:44:39+05:30",
+      "end": "2027-01-02T08:10:18+05:30",
+      "slot_index": 0
+    },
+    "sunrise": "2027-01-02T06:44:39+05:30",
+    "sunset": "2027-01-02T18:09:53+05:30",
+    "moonrise": "2027-01-02T02:00:16+05:30",
+    "moon_illumination": 0.28,
+    "kshaya_tithi": false,
+    "kshaya_tithi_note": null,
+    "significance": [],
+    "rules_version": "1.0.0",
+    "content_hash": "989f16752ea679c40f537a3f1806a967817bef15f699dea2d4f134e4bd462f7b"
   }
 }
